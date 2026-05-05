@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolivia Interactiva | Dashboard Departamental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #da291c;
+            --yellow: #fce300;
+            --green: #007934;
+            --dark: #1a1a1a;
+            --light: #f4f7f6;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER PROFESIONAL */
+        header {
+            background: linear-gradient(135deg, var(--green), #004d21);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* MAPA INTERACTIVO */
+        .map-container {
+            max-width: 600px;
+            margin: -50px auto 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        svg path {
+            fill: #cccccc;
+            stroke: #fff;
+            stroke-width: 1;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        svg path:hover {
+            fill: var(--yellow) !important;
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+        }
+
+        /* NAVEGACIÓN TIPO CHIPS */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid #ddd;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+
+        /* SECCIONES PERSONALIZADAS */
+        .dept-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .dept-section { grid-template-columns: 1fr; padding: 20px; margin: 20px; }
+        }
+
+        .dept-info h2 {
+            font-size: 2.5rem;
+            color: var(--green);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .dept-info h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 5px;
+            background: var(--yellow);
+            margin-top: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #eee;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .dept-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        /* PERSONALIZACIÓN POR DEPARTAMENTO (Colores de acento) */
+        #lapaz { border-left: 10px solid #8B4513; }
+        #santacruz { border-left: 10px solid var(--green); }
+        #cochabamba { border-left: 10px solid #6B8E23; }
+        #potosi { border-left: 10px solid #da291c; }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Bolivia Digital</h1>
+    <p>Explora la riqueza de nuestra tierra desde un solo lugar</p>
+</header>
+
+<div class="map-container">
+    <h3>Toca un departamento</h3>
+    <svg viewBox="0 0 800 1000" width="100%">
+        <a href="#pando"><path d="M150 50 L350 100 L300 200 L100 150 Z" fill="#27ae60" /></a>
+        <a href="#beni"><path d="M350 100 L600 200 L550 450 L300 350 Z" fill="#2ecc71" /></a>
+        <a href="#lapaz"><path d="M100 150 L300 200 L250 500 L50 450 Z" fill="#16a085" /></a>
+        <a href="#santacruz"><path d="M550 200 L750 300 L700 750 L400 650 Z" fill="#27ae60" /></a>
+        <a href="#cochabamba"><path d="M300 350 L450 450 L400 550 L250 500 Z" fill="#f1c40f" /></a>
+        <a href="#oruro"><path d="M50 450 L250 500 L200 650 L50 600 Z" fill="#e67e22" /></a>
+        <a href="#potosi"><path d="M200 650 L400 650 L350 900 L100 850 Z" fill="#c0392b" /></a>
+        <a href="#chuquisaca"><path d="M400 550 L550 550 L500 750 L400 650 Z" fill="#e74c3c" /></a>
+        <a href="#tarija"><path d="M350 900 L500 850 L550 950 L350 980 Z" fill="#95a5a6" /></a>
+    </svg>
+</div>
+
+<nav>
+    <a href="#lapaz">La Paz</a>
+    <a href="#santacruz">Santa Cruz</a>
+    <a href="#cochabamba">Cochabamba</a>
+    <a href="#oruro">Oruro</a>
+    <a href="#potosi">Potosí</a>
+    <a href="#chuquisaca">Chuquisaca</a>
+    <a href="#tarija">Tarija</a>
+    <a href="#beni">Beni</a>
+    <a href="#pando">Pando</a>
+</nav>
+
+<section id="lapaz" class="dept-section">
+    <div class="dept-info">
+        <span class="badge">Sede de Gobierno</span>
+        <h2>La Paz</h2>
+        <p>Hogar del imponente Illimani y la ciudad maravilla. La Paz mezcla la tradición andina con la modernidad de su sistema de teleféricos más largo del mundo.</p>
+        <br>
+        <ul>
+            <li><strong>Clima:</strong> Frío / Templado</li>
+            <li><strong>Atractivo:</strong> Lago Titicaca</li>
+        </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1588055312366-96353383a73c?q=80&w=800" class="dept-image" alt="La Paz">
+</section>
+
+<section id="santacruz" class="dept-section">
+    <div class="dept-info">
+        <span class="badge">Motor Económico</span>
+        <h2>Santa Cruz</h2>
+        <p>La ciudad de los anillos y el crecimiento imparable. Santa Cruz ofrece un clima cálido, gente hospitalaria y las misiones jesuíticas como tesoro cultural.</p>
+        <br>
+        <ul>
+            <li><strong>Clima:</strong> Tropical</li>
+            <li><strong>Atractivo:</strong> Samaipata</li>
+        </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1596438415112-921473919e91?q=80&w=800" class="dept-image" alt="Santa Cruz">
+</section>
+
+<section id="cochabamba" class="dept-section">
+    <div class="dept-info">
+        <span class="badge">Corazón Gastronómico</span>
+        <h2>Cochabamba</h2>
+        <p>Situada en un valle eterno, es la capital del sabor. Su Cristo de la Concordia vigila una ciudad llena de vida, ferias y la mejor comida del país.</p>
+        <br>
+        <ul>
+            <li><strong>Clima:</strong> Templado</li>
+            <li><strong>Atractivo:</strong> El Chapare</li>
+        </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1621255866170-f191b790409a?q=80&w=800" class="dept-image" alt="Cochabamba">
+</section>
+
+<footer>
+    <p>&copy; 2026 Bolivia Digital - Diseñado para una experiencia profesional</p>
+</footer>
+
+</body>
+</html>
